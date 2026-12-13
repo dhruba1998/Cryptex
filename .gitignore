@@ -1,0 +1,40 @@
+# Maven and local runtime output
+/target/
+/out/
+*.log
+/logs/
+*.hprof
+
+# IDE and desktop metadata
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+desktop.ini
+/AlbumArt*.jpg
+/Folder.jpg
+
+# Local configuration. Keep shared Spring profiles and examples visible.
+.env
+.env.*
+!.env.example
+!.env.sample
+application-local.properties
+application-local.yml
+application-local.yaml
+/config/application.properties
+/config/application.yml
+/config/application.yaml
+
+# Local secrets and private key material
+/secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
