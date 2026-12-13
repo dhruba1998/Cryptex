@@ -14,7 +14,7 @@ Use JDK 25 and set `JAVA_HOME` to its installation directory. The Maven wrapper 
 
 Run `.\mvnw.cmd clean verify` in PowerShell or `./mvnw clean verify` on Linux.
 
-Cryptex currently has a single Spring Boot 4.2.0 Maven module. The build produces an empty JAR until application sources are added in [M1-03](TODO.md#m1-foundation). There are no tests yet.
+The build runs the application startup test and creates an executable JAR. With JDK 25 on your PATH, run `java -jar target/cryptex-0.0.1-SNAPSHOT.jar`. Cryptex starts the Spring context and exits because no web server is configured yet.
 
 ## Coding agents
 

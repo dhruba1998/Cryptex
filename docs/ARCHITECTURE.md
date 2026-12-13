@@ -45,11 +45,15 @@ Send suspension and recovery notices to affected teams’ configured in-app, ema
 
 Require expiration for both key types. Admins set separate maximum lifetimes and cap rotation overlap. The old key stops working at the earliest of explicit revocation, original expiry or overlap end. Both keys use the same account limits. Recommend service accounts for GitLab CI/CD while permitting scoped personal keys. No environment classification is required.
 
+## Application layout
+
+The entry point is `com.cryptex.CryptexApplication`. Its six direct subpackages group code by capability. `identity` covers authentication, `access` permissions, `vault` credentials, `protection` login attempts, `audit` history and `notification` delivery.
+
 ## Proposed implementation
 
 These are starting points for review. The checklist identifies decisions that remain open.
 
-- Organize by capability under the root application package. Use `identity` for authentication, `access` for permissions, `vault` for credentials, `protection` for attempts, `audit` for history and `notification` for delivery. Expose operations through each module’s base package. Keep repositories and JPA entities internal. Verify boundaries and cycles in tests.
+- Expose operations through each module’s base package. Keep repositories and JPA entities internal. Verify boundaries and cycles in tests.
 - Use the same Java services for API and UI with distinct channel checks. Keep secrets out of initial HTML, logs and browser storage. Recheck access on Reveal or Copy. Bind feedback to the caller, attempt ID and credential version. Apply a report once.
 - Use short transactions for reservation and feedback. Commit the reservation before disclosure. Never hold database locks across external authentication. Persist an incident and pending notification together. Deliver messages after commit.
 - Hash local passwords and store one-way verifiers for random access keys. For retrievable secrets, consider authenticated envelope encryption per credential version. Keep the wrapping key outside PostgreSQL. Test recovery before live use.
@@ -58,6 +62,8 @@ These are starting points for review. The checklist identifies decisions that re
 ## Decision record
 
 Update the relevant section when a decision is approved. Append the date, task ID, decision, reason and affected tests here. Preserve earlier entries when superseding a decision. Record unresolved questions in the tracker.
+
+- 2026-12-13 (M1-03) — Placed the feature packages under `com.cryptex` so Spring Boot can discover components with its default scan. `CryptexApplicationTest` verifies startup. Module boundary checks are tracked in M1-04.
 
 ## After v1
 
