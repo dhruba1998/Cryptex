@@ -27,4 +27,6 @@ Mirror packages under `src/test/java`. Name tests by behavior, such as `unknownR
 
 Check off only verified work. Remove its claim. For incomplete work, leave the box open and record changed paths, checks, blockers and the next action. Preserve other rows.
 
-Reference task IDs in commits and merge requests, for example `M5-08 Reserve the final slot atomically`. Describe behavior, tests and permission changes. Include redacted screenshots for UI changes.
+After verifying each task, create a separate local commit before starting the next task. Include the task changes and the corresponding `TODO.md` update. Use a short, meaningful commit message starting with the task ID when assigned, for example `M5-08 Reserve the final slot atomically`.
+
+Reference task IDs in merge requests. Describe behavior, tests and permission changes. Include redacted screenshots for UI changes.
