@@ -45,7 +45,7 @@ Use one row per active, blocked or paused task. Replace the empty row on the fir
 - [x] `M1-02` Add a project `.gitignore` for build output, local config and secrets. Check the initial change list for unrelated workspace files.
 - [x] `M1-03` Create the root `CryptexApplication` and feature packages. The packages are `identity`, `access`, `vault`, `protection`, `audit` and `notification`.
 - [x] `M1-04` Add a Spring Modulith verification test. Temporarily introduce an illegal cross-package import, observe the failure, then remove the import.
-- [ ] `M1-05` Configure local PostgreSQL 18 and an isolated integration test database. Document how to start and reset the test database with synthetic data.
+- [x] `M1-05` Configure local PostgreSQL 18 and an isolated integration test database. Document how to start and reset the test database with synthetic data.
 - [ ] `M1-06` Connect Spring Data JPA and Flyway. Set `spring.jpa.hibernate.ddl-auto=validate` and test startup against an empty database.
 - [ ] `M1-07` Add a migration test that upgrades a populated fixture and fails on an incompatible entity mapping.
 - [ ] `M1-08` Run an early PostgreSQL experiment with two independent transactions competing for a single synthetic slot. Assert exactly one reservation commits. Keep this test separate from the production workflow in M5.
