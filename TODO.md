@@ -44,7 +44,7 @@ Use one row per active, blocked or paused task. Replace the empty row on the fir
 - [x] `M1-01` Create a single Maven project with the wrapper, Java 25 LTS and Spring Boot 4. Verify a clean build on a development machine.
 - [x] `M1-02` Add a project `.gitignore` for build output, local config and secrets. Check the initial change list for unrelated workspace files.
 - [x] `M1-03` Create the root `CryptexApplication` and feature packages. The packages are `identity`, `access`, `vault`, `protection`, `audit` and `notification`.
-- [ ] `M1-04` Add a Spring Modulith verification test. Temporarily introduce an illegal cross-package import, observe the failure, then remove the import.
+- [x] `M1-04` Add a Spring Modulith verification test. Temporarily introduce an illegal cross-package import, observe the failure, then remove the import.
 - [ ] `M1-05` Configure local PostgreSQL 18 and an isolated integration test database. Document how to start and reset the test database with synthetic data.
 - [ ] `M1-06` Connect Spring Data JPA and Flyway. Set `spring.jpa.hibernate.ddl-auto=validate` and test startup against an empty database.
 - [ ] `M1-07` Add a migration test that upgrades a populated fixture and fails on an incompatible entity mapping.

@@ -49,11 +49,13 @@ Require expiration for both key types. Admins set separate maximum lifetimes and
 
 The entry point is `com.cryptex.CryptexApplication`. Its six direct subpackages group code by capability. `identity` covers authentication, `access` permissions, `vault` credentials, `protection` login attempts, `audit` history and `notification` delivery.
 
+`ApplicationModulesTest` checks that Spring Modulith discovers all six packages and rejects dependency cycles and references to other modules' internal types. Expose operations through each module's base package.
+
 ## Proposed implementation
 
 These are starting points for review. The checklist identifies decisions that remain open.
 
-- Expose operations through each module’s base package. Keep repositories and JPA entities internal. Verify boundaries and cycles in tests.
+- Keep repositories and JPA entities internal.
 - Use the same Java services for API and UI with distinct channel checks. Keep secrets out of initial HTML, logs and browser storage. Recheck access on Reveal or Copy. Bind feedback to the caller, attempt ID and credential version. Apply a report once.
 - Use short transactions for reservation and feedback. Commit the reservation before disclosure. Never hold database locks across external authentication. Persist an incident and pending notification together. Deliver messages after commit.
 - Hash local passwords and store one-way verifiers for random access keys. For retrievable secrets, consider authenticated envelope encryption per credential version. Keep the wrapping key outside PostgreSQL. Test recovery before live use.
