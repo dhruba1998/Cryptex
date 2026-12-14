@@ -12,9 +12,11 @@ Cryptex will give teams controlled access to application credentials through a w
 
 Use JDK 25 and set `JAVA_HOME` to its installation directory. The Maven wrapper downloads Maven 3.9.16 on first use. The first build needs access to Maven Central.
 
-Run `.\mvnw.cmd clean verify` in PowerShell or `./mvnw clean verify` on Linux.
+Start the [PostgreSQL test service](#local-postgresql-18) with `docker compose up -d --wait db-test`. Run `.\mvnw.cmd clean verify` in PowerShell or `./mvnw clean verify` on Linux. The build checks module boundaries and starts the application against `cryptex_test` on port 55433.
 
-The build checks application startup and module boundaries, then creates an executable JAR. With JDK 25 on your PATH, run `java -jar target/cryptex-0.0.1-SNAPSHOT.jar`. Cryptex starts the Spring context and exits because no web server is configured yet.
+To run the executable JAR locally, start `docker compose up -d --wait db` and run `java "-Duser.timezone=UTC" -jar target/cryptex-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev` with JDK 25. Use UTC in the application JVM, as in the Maven tests, to avoid PostgreSQL connection failures from unsupported host time zone aliases. The application exits after startup because no web server is configured yet.
+
+The `dev` profile selects the persistent Compose database. Outside local development, supply `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` through the runtime environment. Flyway manages the schema using migrations in `src/main/resources/db/migration/`. Hibernate validates mappings at startup with `spring.jpa.hibernate.ddl-auto=validate`.
 
 ## Local PostgreSQL 18
 
@@ -25,11 +27,11 @@ Start Docker with Linux containers and Compose v2 or newer. From the repository 
 | `db` | `127.0.0.1:55432` | `cryptex` | `cryptex_dev` | Named volume `dev-data` |
 | `db-test` | `127.0.0.1:55433` | `cryptex_test` | `cryptex_test` | Memory only, cleared on stop |
 
-Use only synthetic data. The two local administrator passwords in [compose.yaml](compose.yaml) are public development defaults. Never reuse them elsewhere. The application does not yet connect to either database.
+Use only synthetic data. The two local administrator passwords in [compose.yaml](compose.yaml) are public development defaults. Never reuse them elsewhere.
 
 ### Reset the integration database
 
-Run `docker compose up -d --wait --force-recreate --no-deps db-test`. This discards all test changes and reloads [two synthetic accounts](dev/postgres/test-seed.sql) in the separate `fixtures` schema. The `public` schema stays empty for migrations. The development service keeps running.
+Run `docker compose up -d --wait --force-recreate --no-deps db-test`. This discards all test changes and reloads [two synthetic accounts](dev/postgres/test-seed.sql) in the separate `fixtures` schema. The `public` schema starts empty for Flyway. The development service keeps running.
 
 Check the seed with the following command. Expect IDs 1 and 2 with addresses under `example.invalid`.
 
