@@ -5,14 +5,12 @@ import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(useMainMethod = SpringBootTest.UseMainMethod.ALWAYS, properties = {
-        "spring.datasource.url=jdbc:postgresql://127.0.0.1:55433/cryptex_test",
-        "spring.datasource.username=cryptex_test",
-        "spring.datasource.password=synthetic-test-only"
-})
+@SpringBootTest(useMainMethod = SpringBootTest.UseMainMethod.ALWAYS)
+@TestPropertySource("classpath:postgres-test.properties")
 class CryptexApplicationTest {
 
     @Test

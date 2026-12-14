@@ -14,6 +14,8 @@ Use JDK 25 and set `JAVA_HOME` to its installation directory. The Maven wrapper 
 
 Start the [PostgreSQL test service](#local-postgresql-18) with `docker compose up -d --wait db-test`. Run `.\mvnw.cmd clean verify` in PowerShell or `./mvnw clean verify` on Linux. The build checks module boundaries and starts the application against `cryptex_test` on port 55433.
 
+`MigrationTest` uses a temporary schema in `cryptex_test` and [test-only migrations](src/test/resources/db/fixture/). It checks that Hibernate rejects the old schema and that Flyway upgrades an existing account without losing data. The test removes its schema after each run.
+
 To run the executable JAR locally, start `docker compose up -d --wait db` and run `java "-Duser.timezone=UTC" -jar target/cryptex-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev` with JDK 25. Use UTC in the application JVM, as in the Maven tests, to avoid PostgreSQL connection failures from unsupported host time zone aliases. The application exits after startup because no web server is configured yet.
 
 The `dev` profile selects the persistent Compose database. Outside local development, supply `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` through the runtime environment. Flyway manages the schema using migrations in `src/main/resources/db/migration/`. Hibernate validates mappings at startup with `spring.jpa.hibernate.ddl-auto=validate`.
